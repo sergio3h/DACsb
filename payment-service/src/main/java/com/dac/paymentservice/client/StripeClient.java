@@ -25,7 +25,7 @@ public class StripeClient {
         log.info("Creating Stripe PaymentIntent for order: {}", orderId);
 
         PaymentIntentCreateParams params = PaymentIntentCreateParams.builder()
-                .setAmount(amount.multiply(new BigDecimal("100")).longValue()) // Amount in cents
+                .setAmount(amount.multiply(new BigDecimal("100")).longValue())
                 .setCurrency(currency)
                 .putMetadata("order_id", orderId)
                 .build();

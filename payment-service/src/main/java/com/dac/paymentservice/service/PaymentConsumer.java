@@ -44,7 +44,6 @@ public class PaymentConsumer {
             log.info("Payment record created for order {} with Stripe ID {}", event.getOrderId(), paymentIntent.getId());
         } catch (Exception e) {
             log.error("Error processing payment for order {}: {}", event.getOrderId(), e.getMessage());
-            // In a real system, we would publish a payment-failed event to Kafka
         }
     }
 }
