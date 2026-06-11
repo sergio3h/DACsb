@@ -1,0 +1,47 @@
+# Maven / Java
+**/target/
+**/out/
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+**/*.iml
+**/*.log
+**/*.pid
+**/*.hprof
+
+# Spring Boot
+**/spring-boot-devtools.properties
+
+# IDEs
+.idea/
+.vscode/
+*.ipr
+*.iws
+*.project
+*.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# IntelliJ
+*.iws
+*.iml
+.idea/
+
+# Docker
+docker-compose.override.yml
+
+# Generated files
+**/generated-sources/
+
+# Stripe / credentials
+stripe.keys
