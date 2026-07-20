@@ -26,7 +26,7 @@ public class WebhookController {
 
     @PostMapping
     public ResponseEntity<String> handleStripeWebhook(
-            @RequestParam("stripe-signature") String sigHeader,
+            @RequestHeader("Stripe-Signature") String sigHeader,
             @RequestBody String payload) {
 
         try {
@@ -34,15 +34,17 @@ public class WebhookController {
             log.info("Received Stripe webhook: {}", event.getType());
 
             if ("payment_intent.succeeded".equals(event.getType())) {
-                EventDataObjectDeserializer dataObjectDeserializer = event.getDataObjectDeserializer();
-                PaymentIntent paymentIntent = (PaymentIntent) dataObjectDeserializer.getObject()
-                        .orElseThrow(() -> new RuntimeException("Failed to deserialize PaymentIntent"));
+                PaymentIntent paymentIntent = (PaymentIntent) event.getData().getObject();
 
-                paymentRepository.findByStripePaymentIntentId(paymentIntent.getId()).ifPresent(payment -> {
+                log.info("Processing PaymentIntent ID: {}", paymentIntent.getId());
+
+                paymentRepository.findByStripePaymentIntentId(paymentIntent.getId()).ifPresentOrElse(payment -> {
                     payment.setStatus(Payment.PaymentStatus.SUCCEEDED);
                     payment.setUpdatedAt(LocalDateTime.now());
                     paymentRepository.save(payment);
                     log.info("Payment {} updated to SUCCEEDED", payment.getId());
+                }, () -> {
+                    log.warn("No pending payment record found in database for Stripe ID: {}", paymentIntent.getId());
                 });
             }
         } catch (Exception e) {

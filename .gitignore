@@ -27,7 +27,7 @@
 Thumbs.db
 
 # Environment
-.env
+payment-service/.env
 
 # Logs
 *.log

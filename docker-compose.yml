@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   zookeeper:
-    image: confluentinc/cp-zookeeper:7.5.0
+    image: confluentinc/cp-zookeeper:7.6.12
     environment:
       KAFKA_ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_CLIENT_PORT: 2181
